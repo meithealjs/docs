@@ -1,0 +1,27 @@
+{
+  "name": "meitheal-docs",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.16.0 <25" },
+  "scripts": {
+    "api": "node scripts/generate-api.mjs",
+    "predev": "pnpm api",
+    "dev": "next dev",
+    "prebuild": "pnpm api",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "nextra": "^4.0.0",
+    "nextra-theme-docs": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.0",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
