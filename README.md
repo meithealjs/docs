@@ -1,6 +1,6 @@
 # Meitheal docs
 
-Nextra guides in `content/guides/` and a TypeDoc API reference generated from the Meitheal TypeScript source and JSDoc comments. API files are generated into `content/api/` and are not edited by hand.
+Nextra guides in `content/guides/` and a TypeDoc reference for the public `@meitheal/sdk` API, generated from the TypeScript source and JSDoc comments. API files are generated into `content/api/` and are not edited by hand.
 
 The site is published at <https://meithealjs.github.io/docs/> with GitHub Pages.
 
@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-`predev` and `prebuild` run `scripts/generate-api.mjs`. The script clones the public source repository at `main`, installs its dependencies, discovers every `packages/*/src/index.ts`, and runs TypeDoc with Markdown output for each package. Set `MEITHEAL_SOURCE_DIR` to an existing local checkout to generate against a specific branch or commit instead. Set `MEITHEAL_SOURCE_REF` to a tag or commit when using the automatic clone.
+`predev` and `prebuild` run `scripts/generate-api.mjs`. The script clones the public source repository at `main`, installs its dependencies, and runs TypeDoc on `packages/sdk/src/index.ts`. Set `MEITHEAL_SOURCE_DIR` to an existing local checkout to generate against a specific branch or commit instead. Set `MEITHEAL_SOURCE_REF` to a tag or commit when using the automatic clone.
 
 ```bash
 MEITHEAL_SOURCE_REF=v0.0.2 pnpm api

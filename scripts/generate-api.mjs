@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -30,13 +30,10 @@ run('pnpm', ['dlx', 'pnpm@9.15.0', '-r', '--filter', './packages/*', 'run', 'bui
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const packages = readdirSync(join(source, 'packages'), { withFileTypes: true })
-  .filter((item) => item.isDirectory())
-  .map((item) => item.name)
-  .filter((name) => existsSync(join(source, 'packages', name, 'src', 'index.ts')))
-  .sort();
-
-if (packages.length === 0) throw new Error('No public package entry points found.');
+const packages = ['sdk'];
+if (!existsSync(join(source, 'packages', 'sdk', 'src', 'index.ts'))) {
+  throw new Error('The @meitheal/sdk entry point is missing.');
+}
 
 for (const name of packages) {
   const entry = join(source, 'packages', name, 'src', 'index.ts');
@@ -71,7 +68,7 @@ try {
 }
 
 writeFileSync(join(out, 'index.mdx'), [
-  '# API reference',
+  '# SDK API reference',
   '',
   `Generated from Meitheal source commit \`${commit}\` with TypeDoc and the source JSDoc comments.`,
   '',
@@ -84,4 +81,4 @@ writeFileSync(join(out, '_meta.js'), `export default ${JSON.stringify({
   ...Object.fromEntries(packages.map((name) => [name, `@meitheal/${name}`]))
 }, null, 2)};\n`);
 
-console.log(`Generated API pages for ${packages.length} packages from ${commit}.`);
+console.log(`Generated @meitheal/sdk API pages from ${commit}.`);
