@@ -23,7 +23,8 @@ jobs:
           version: 9.15.0
       - run: pnpm install --no-frozen-lockfile
       - name: Verify Nextra patch
-        run: node -e "const fs=require('node:fs'); const p='node_modules/nextra-theme-docs/dist/'; if (!fs.readFileSync(p+'layout.js','utf8').includes('safeParse({ children, ...themeConfig })') || !fs.readFileSync(p+'schemas.js','utf8').includes('children: reactNode.optional()')) process.exit(1)"
+        run: |
+          node -e "const fs=require('node:fs'); const p='node_modules/nextra-theme-docs/dist/'; if (!fs.readFileSync(p+'layout.js','utf8').includes('safeParse({ children, ...themeConfig })') || !fs.readFileSync(p+'schemas.js','utf8').includes('children: reactNode.optional()')) process.exit(1)"
       - run: pnpm build
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
